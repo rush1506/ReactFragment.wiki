@@ -16,19 +16,19 @@
 
 1. Incase you want to pass Bundle from android to react-native you can override the `onActivityCreated` and write your own `mReactRootView.startReactApplication` code
 Ex:
-`@Override`
-    `public void onActivityCreated(Bundle savedInstanceState) {`
-        `super.onActivityCreated(savedInstanceState);`
-       `try {`
-           `Bundle initialBundleThatNeedToBePass = new Bundle();`
-           `//get the bundle by`
-           `mReactRootView.startReactApplication(`
-                   `mReactInstanceManager,`
-                   `getMainComponentName(),`
-                   `initialBundleThatNeedToBePass`
-           `);`
-           `findViews();`
-       `} catch (NullPointerException e) {`
-           `Log.d("ReactBaseFragment", "mReactRootView or mReactInstanceManager is null");`
-       `}`
-    `}`
+`@Override
+    public void onActivityCreated(Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+       try {
+           Bundle initialBundleThatNeedToBePass = new Bundle();
+           //get the bundle by
+           mReactRootView.startReactApplication(
+                   `mReactInstanceManager,
+                   `getMainComponentName(),
+                   `initialBundleThatNeedToBePass
+           );
+           findViews();
+       } catch (NullPointerException e) {
+           Log.d("ReactBaseFragment", "mReactRootView or mReactInstanceManager is null");
+       }
+    }`
