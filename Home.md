@@ -13,3 +13,22 @@
 1. Copy my `BaseApplication.java` and `ReactBaseFragment.java` to your code (Remember to add this line your android manifest file in application tag to `android:name=".BaseApplication"` or whatever your application name, path is). Everything that I implement in `BaseApplication.java` is to create a `ReactNativeHost` to host `ReactInstanceManager` to server as a bridge between React Native and Android app. Also, in base application input your staging/production key for code push.
 
 1. As of now you only need to create Fragment by extending `ReactBaseFragment` app and override `getMainComponentName()` method and make it return or receive the component's name that you wish to open.
+
+1. Incase you want to pass Bundle from android to react-native you can override the `onActivityCreated` and write your own `mReactRootView.startReactApplication` code
+Ex:
+`@Override`
+    `public void onActivityCreated(Bundle savedInstanceState) {`
+        `super.onActivityCreated(savedInstanceState);`
+       `try {`
+           `Bundle initialBundleThatNeedToBePass = new Bundle();`
+           `//get the bundle by`
+           `mReactRootView.startReactApplication(`
+                   `mReactInstanceManager,`
+                   `getMainComponentName(),`
+                   `initialBundleThatNeedToBePass`
+           `);`
+           `findViews();`
+       `} catch (NullPointerException e) {`
+           `Log.d("ReactBaseFragment", "mReactRootView or mReactInstanceManager is null");`
+       `}`
+    `}`
