@@ -22,11 +22,11 @@ Ex:
         super.onActivityCreated(savedInstanceState);
        try {
            Bundle initialBundleThatNeedToBePass = new Bundle();
-           //get the bundle by
+           //Pass parameter to bundle
            mReactRootView.startReactApplication(
-                   `mReactInstanceManager,
-                   `getMainComponentName(),
-                   `initialBundleThatNeedToBePass
+                   mReactInstanceManager,
+                   getMainComponentName(),
+                   initialBundleThatNeedToBePass
            );
            findViews();
        } catch (NullPointerException e) {
